@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#211923" />
+  <meta name="description" content="KOMBUCHA — The Hidden Chapter. A little journey through us." />
+  <title>KOMBUCHA — The Hidden Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro-screen" id="intro-screen">
+      <div class="paper paper-one"></div><div class="paper paper-two"></div>
+      <p class="eyebrow">A PERSONAL AR EXPERIENCE · VOL. 09</p>
+      <div class="intro-art" aria-hidden="true"><span class="sun"></span><span class="heart heart-one">♥</span><span class="heart heart-two">♥</span><span class="spark">✳</span><span class="drink">K</span></div>
+      <p class="wordmark">K O M B U C H A</p>
+      <h1>The Hidden<br><em>Chapter.</em></h1>
+      <p class="intro-copy">Four real memories, a few chapters, and all the tiny things that became <strong>us.</strong></p>
+      <div class="instruction-card">
+        <span class="step-number">01</span>
+        <div><strong>Find the secret picture</strong><p>Open the special photograph in the magazine. We'll use it to bring our memories to life.</p></div>
+      </div>
+      <button class="primary-button" id="open-camera">Open the camera <span>↗</span></button>
+      <p class="micro-copy">Camera permission is needed to recognise the printed picture.</p>
+    </section>
+
+    <section class="ar-screen hidden" id="ar-screen">
+      <header class="ar-header"><span class="mini-logo">K.</span><span>THE HIDDEN CHAPTER</span><button class="text-button" id="close-camera">Close ✕</button></header>
+      <div class="camera-hint" id="camera-hint"><span class="pulse-dot"></span> Point your camera at the KOMBUCHA picture in the magazine</div>
+      <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="detected-toast hidden" id="detected-toast">Our little universe found. ♥</div>
+      <div class="start-overlay hidden" id="start-overlay">
+        <div class="start-card">
+          <p class="eyebrow">HEY, LOVE.</p>
+          <h2>Are you ready<br>to get inside?</h2>
+          <p>I've kept a few memories for us.</p>
+          <button class="primary-button" id="start-journey">Start our journey <span>♥</span></button>
+        </div>
+      </div>
+      <div class="ar-controls" id="ar-controls">
+        <div class="chapter-topline"><span id="chapter-count">CHAPTER 01 / 04</span><span class="sound-label" id="sound-label">SOUND OFF</span></div>
+        <h2 id="chapter-title">The way back to us</h2>
+        <p id="chapter-caption">It started with one message.</p>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <div class="control-row"><button class="round-button" id="prev-chapter" aria-label="Previous chapter">←</button><button class="play-button" id="play-pause">Play memory</button><button class="round-button" id="next-chapter" aria-label="Next chapter">→</button></div>
+        <button class="sound-button" id="sound-toggle">♫ Turn the music on</button>
+        <div class="chapter-dots" id="chapter-dots"></div>
+      </div>
+      <div class="camera-error hidden" id="camera-error"><h2>One tiny technical hiccup.</h2><p id="error-message">We couldn't start the camera.</p><button class="primary-button" id="retry-camera">Try again</button></div>
+    </section>
+    <footer class="site-footer"><span>MADE WITH LOVE, BY SAMYAK</span><span>29 · 12 · 2026</span></footer>
+  </main>
+
+  <!-- The camera and image-tracking scene. Replace target.mind with your compiled magazine target. -->
+  <a-scene id="ar-scene" class="hidden-scene" mindar-image="imageTargetSrc: assets/targets/target.mind; autoStart: false; uiScanning: no; uiLoading: no; filterMinCF: 0.0001; filterBeta: 0.001" embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <video id="chapter-video" playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" muted></video>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity id="image-target" mindar-image-target="targetIndex: 0">
+      <a-video id="memory-plane" src="#chapter-video" position="0 0 0.02" width="0.7" height="1" rotation="0 0 0" material="shader: flat; side: double"></a-video>
+    </a-entity>
+  </a-scene>
+  <audio id="chapter-audio" preload="none" loop></audio>
+  <script src="js/app.js"></script>
+</body>
+</html>

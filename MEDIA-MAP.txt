@@ -1,0 +1,20 @@
+KOMBUCHA — CURRENT MEDIA MAP
+
+01 — THE LITTLE HELLOS
+Source: 141929.mp4
+Video: assets/videos/01-the-little-hellos.mp4
+
+02 — OUT TOGETHER
+Source: 131953.mp4
+Video: assets/videos/02-out-together.mp4
+
+03 — CLOSE TO HOME
+Source: 125522.mp4
+Video: assets/videos/03-close-to-home.mp4
+
+04 — THE LITTLE DETAILS
+Source: 147469.mp4
+Video: assets/videos/04-the-little-details.mp4
+
+Audio tracks are not yet included. Add chapter MP3s in assets/audio and set each chapter's audio property in js/app.js.
+The compiled MindAR image target is not yet included. Add assets/targets/target.mind after compiling the final printed magazine artwork.
